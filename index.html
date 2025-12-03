@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* RESET & BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: white;
+}
+
+/*NAVBAR UTAMA*/
+.navbar {
+    background-color: #1e293b; /*slate dark*/
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+
+/*FIX POSISI: Agar menu mobile tetao menempel relatif terhadap ini*/
+    position: relative;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8; /*Sky Blue on hover*/
+}
+
+/*LEVEL 2: Dropdown menu (UPGRAGE)*/
+.dropdown {
+    position: relative;
+}
+
+/*Kotak dropdown utama*/
+.dropdown-menu {
+    position: absolute;
+    /*Memberi jarak sedikit dari navbar (biar ada sela nafas)*/
+    top: 140%;
+    left: 0;
+
+    /*warna background sedikit lebih terang dari navbar biar kontras*/
+    background-color: #1e293b;
+
+     /* Lebar minimum biar gak sempit */
+     min-width: 200px;
+
+     list-style: none;
+     padding: 10px 0;
+     border-radius: 8px;/* Sudut lebih membulat */
+
+     /* Shadow yang lebih lembut dan luas (Glow effect) */
+     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+     /* Aksen garis warna di atas (Pemanis) */
+     border-top: 3px solid #38bdf8;/*Warna sky blue*/
+     
+      /* Animasi Masuk */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px); /* Mulai dari agak bawah */
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Efek membal (bounciness) */
+      z-index: 200;
+}
+
+/* Segitiga Kecil (Panah) di atas Dropdown */
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -9px; /* Posisi di atas kotak */
+    left: 20px; /* Jarak dari kiri */
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #38bdf8; /* Sesuaikan dengan warna border-top */
+}
+/* Jembatan Transparan (PENTING) */
+/* Agar saat mouse pindah dari tulisan 'Tutorial' ke dropdown, menu gak ilang */
+.dropdown::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 30px; /* Area aman di bawah menu induk */
+    top: 100%;
+    left: 0;
+}
+
+/* Item List di dalam Dropdown */
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 25px; /* Spasi lebih lega */
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    transition: all 0.3S ease; /* Transisi halus buat hover */
+
+     /* Garis tipis pemisah antar menu (opsional, biar rapi) */
+     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hilangkan garis pemisah di item terakhir */
+.dropdown-menu li:last-child a {
+    border-bottom: none;
+}
+
+/* Efek Hover Dinamis pada Item (Slide ke Kanan) */
+.dropdown-menu li a:hover {
+    background-color: #334155;
+    color: #38bdf8; /* Teks jadi biru muda */
+    padding-left: 35px; /* Teks bergeser ke kanan 10px (Efek Slide) */
+}
+
+/* Trigger Hover (Saat Induk disentuh) */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    top: 120%;  /* Posisi akhir animasi (sedikit naik dari posisi awal) */
+    transform: translateY(0);
+}
+
+/* --- HAMBURGER BUTTON --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 101; /* Pastikan tombol di atas menu */
+}
+
+.haburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 5px;
+    transition: all 0.3 ease; /* Transisi halus untuk animasi X */
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px)  {
+    .hamburger {
+        display: flex;
+    }
+    .nav-links {
+        /* Posisi Menu Mobile */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #1e293b;
+
+        flex-direction: column;
+        align-items: center;
+
+        /* FIX MENU BOCOR (Hidden State) */
+        max-height: 0;
+        padding: 0; /* Hilangkan padding saat tutup */
+        opacity: 0; /* Hilangkan teks saat tutup */
+        overflow: hidden;/* Potong konten yang tumpah */
+
+        /* Transisi Pembukaan */
+        transition: all 0.4s ease-in-out;
+        z-index: 99;
+    }
+        /* FIX MENU AKTIF (Open State) */
+        .nav-links.active {
+            max-height: 500px; /* Buka tinggi */
+            padding: 20px 0; /* Kembalikan padding */
+            opacity: 1; /* Munculkan teks */
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Reset Dropdown di Mobile agar statis */
+        .dropdown-menu {
+            position: static;
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            background-color: transparent;
+            box-shadow: none;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            background-color: #0f172a;
+        }
+
+        /* --- ANIMASI HAMBURGER JADI X --- */
+    
+        /* Garis 1: Miring ke kanan bawah */
+        .hamburger.toggle span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        /* Garis 2: Hilang */
+        .hamburger.toggle span:nth-child(2) {
+            opacity: 0;
+        }
+
+        /* Garis 3: Miring ke kanan atas */
+        .hamburger.toggle span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px,-6px);
+        }
+}
+    </style>
+    <title>Navbar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">PusatSolusi</div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Beranda</a></li>
+
+            <li class="dropdown">
+                <a href="#">Tutorial</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#">Belajar HTML</a></li>
+                    <li><a href="#">Belajar CSS</a></li>
+                    <li><a href="#">Belajar JS</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+    </nav>
+<script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            // 1. Toggle Menu (Buka/Tutup)
+            navLinks.classList.toggle('active');
+
+            // 2. Toggle Animasi Ikon (Garis jadi X)
+            hamburger.classList.toggle('toggle');
+        });
+    </script>
+</body>
+</html>
